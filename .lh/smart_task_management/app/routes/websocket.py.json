@@ -1,0 +1,18 @@
+{
+    "sourceFile": "smart_task_management/app/routes/websocket.py",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1778474322686,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1778474322686,
+            "name": "Commit-0",
+            "content": "from flask import request\r\nfrom flask_login import current_user\r\nfrom app import socketio\r\n\r\n@socketio.on('connect')\r\ndef handle_connect():\r\n    \"\"\"Handle client connection\"\"\"\r\n    if current_user.is_authenticated:\r\n        room = f'user_{current_user.id}'\r\n        socketio.join_room(room)\r\n        socketio.emit('status', {'data': f'Connected to real-time updates (Room: {room})'})\r\n\r\n@socketio.on('disconnect')\r\ndef handle_disconnect():\r\n    \"\"\"Handle client disconnection\"\"\"\r\n    if current_user.is_authenticated:\r\n        print(f'User {current_user.username} disconnected')\r\n\r\n@socketio.on('join')\r\ndef on_join(data):\r\n    \"\"\"User joins their room\"\"\"\r\n    if current_user.is_authenticated:\r\n        room = f'user_{current_user.id}'\r\n        socketio.join_room(room)\r\n        socketio.emit('status', {\r\n            'data': f'{current_user.username} has joined the room.',\r\n            'room': room\r\n        })\r\n\r\n@socketio.on('leave')\r\ndef on_leave(data):\r\n    \"\"\"User leaves their room\"\"\"\r\n    if current_user.is_authenticated:\r\n        room = f'user_{current_user.id}'\r\n        socketio.leave_room(room)\r\n        socketio.emit('status', {\r\n            'data': f'{current_user.username} has left the room.'\r\n        })\r\n"
+        }
+    ]
+}

@@ -1,0 +1,18 @@
+{
+    "sourceFile": "smart_task_management/config.py",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1778415481877,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1778415481877,
+            "name": "Commit-0",
+            "content": "import os\r\nfrom dotenv import load_dotenv\r\n\r\nload_dotenv()\r\n\r\nclass Config:\r\n    \"\"\"Base configuration\"\"\"\r\n    SECRET_KEY = os.getenv('SECRET_KEY', 'your-secret-key-change-in-production')\r\n    # Use SQLite for development if DATABASE_URL not set, otherwise use PostgreSQL\r\n    SQLALCHEMY_DATABASE_URI = os.getenv('DATABASE_URL', 'sqlite:///task_management.db')\r\n    SQLALCHEMY_TRACK_MODIFICATIONS = False\r\n    SESSION_COOKIE_SECURE = True\r\n    SESSION_COOKIE_HTTPONLY = True\r\n    SESSION_COOKIE_SAMESITE = 'Lax'\r\n\r\nclass DevelopmentConfig(Config):\r\n    \"\"\"Development configuration\"\"\"\r\n    DEBUG = True\r\n    TESTING = False\r\n    SESSION_COOKIE_SECURE = False\r\n    # Override with SQLite for local development\r\n    SQLALCHEMY_DATABASE_URI = os.getenv('DATABASE_URL', 'sqlite:///task_management.db')\r\n\r\nclass TestingConfig(Config):\r\n    \"\"\"Testing configuration\"\"\"\r\n    TESTING = True\r\n    SQLALCHEMY_DATABASE_URI = 'sqlite:///:memory:'\r\n    WTF_CSRF_ENABLED = False\r\n\r\nclass ProductionConfig(Config):\r\n    \"\"\"Production configuration\"\"\"\r\n    DEBUG = False\r\n    TESTING = False\r\n\r\nconfig = {\r\n    'development': DevelopmentConfig,\r\n    'testing': TestingConfig,\r\n    'production': ProductionConfig,\r\n    'default': DevelopmentConfig\r\n}\r\n"
+        }
+    ]
+}

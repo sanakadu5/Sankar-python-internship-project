@@ -1,0 +1,22 @@
+{
+    "sourceFile": "smart_task_management/app/__init__.py",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1778415511546,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1778415903938,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -22,8 +22,10 @@\n     login_manager.login_message = 'Please log in to access this page.'\r\n     \r\n     # Create app context and tables\r\n     with app.app_context():\r\n+        # Import models before creating tables\r\n+        from app.models import User, Task  # noqa: F401\r\n         db.create_all()\r\n     \r\n     # Register blueprints\r\n     from app.routes.auth import auth_bp\r\n"
+                }
+            ],
+            "date": 1778415511546,
+            "name": "Commit-0",
+            "content": "from flask import Flask\r\nfrom flask_sqlalchemy import SQLAlchemy\r\nfrom flask_login import LoginManager\r\nfrom flask_socketio import SocketIO\r\nfrom config import config\r\n\r\ndb = SQLAlchemy()\r\nlogin_manager = LoginManager()\r\nsocketio = SocketIO(cors_allowed_origins=\"*\")\r\n\r\ndef create_app(config_name='development'):\r\n    \"\"\"Application factory\"\"\"\r\n    app = Flask(__name__)\r\n    app.config.from_object(config[config_name])\r\n    \r\n    # Initialize extensions\r\n    db.init_app(app)\r\n    login_manager.init_app(app)\r\n    socketio.init_app(app)\r\n    \r\n    login_manager.login_view = 'auth.login'\r\n    login_manager.login_message = 'Please log in to access this page.'\r\n    \r\n    # Create app context and tables\r\n    with app.app_context():\r\n        db.create_all()\r\n    \r\n    # Register blueprints\r\n    from app.routes.auth import auth_bp\r\n    from app.routes.api import api_bp\r\n    from app.routes.main import main_bp\r\n    from app.routes import websocket  # Import to register WebSocket handlers\r\n    \r\n    app.register_blueprint(auth_bp)\r\n    app.register_blueprint(api_bp, url_prefix='/api')\r\n    app.register_blueprint(main_bp)\r\n    \r\n    return app\r\n"
+        }
+    ]
+}
